@@ -1,3 +1,4 @@
+
 .SUFFIXES:
 .PHONY: all clean
 
@@ -18,5 +19,12 @@ export SOURCES
 export INCLUDES
 export ARCH
 export OFILES
+
+all:
+	@mkdir -p $(BUILD)
+	$(MAKE) $(TARGET).nds
+
+clean:
+	rm -rf $(BUILD) $(TARGET).nds
 
 include $(DEVKITPRO)/libnds/base_rules
