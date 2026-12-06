@@ -1,3 +1,4 @@
+
 name: Aethermon Nintendo DS Build
 
 on:
@@ -14,9 +15,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: devkitPro einrichten
-        uses: devkitpro/setup-devkitpro@v1
+        uses: dkasak/setup-devkitpro@v1
         with:
-          packages: devkitARM libnds
+          devkitarm: true
+          libnds: true
 
       - name: Aethermon kompilieren
         run: make
