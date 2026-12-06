@@ -1,9 +1,11 @@
 
 #include <nds.h>
 #include <stdio.h>
+
 #include "game.h"
 #include "player.h"
 #include "starter.h"
+#include "aetherdex.h"
 
 int main(void)
 {
@@ -21,6 +23,8 @@ int main(void)
             int player = selectPlayer();
             int starter = selectStarter();
 
+            giveAetherdex();
+
             consoleClear();
 
             iprintf("AETHERMON\n\n");
@@ -28,7 +32,7 @@ int main(void)
             iprintf("Spieler: %s\n",
                 player == 0 ? "Maennlich" : "Weiblich");
 
-            iprintf("Starter Nummer: %d\n", starter + 1);
+            iprintf("Starter: %d\n", starter + 1);
 
             iprintf("\nDein Abenteuer beginnt!");
 
