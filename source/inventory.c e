@@ -13,11 +13,11 @@ typedef struct
 
 static Item inventory[INVENTORY_SIZE] =
 {
-    {"Aetherball", 1},
-    {"Mystikball", 1},
-    {"Runenball", 1},
-    {"Sternenball", 1},
-    {"Phonixsiegelball", 1}
+    {"Aetherball", 99},
+    {"Mystikball", 99},
+    {"Runenball", 99},
+    {"Sternenball", 99},
+    {"Phonixsiegelball", 99}
 };
 
 void showInventory(void)
