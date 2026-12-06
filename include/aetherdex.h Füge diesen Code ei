@@ -1,0 +1,6 @@
+#ifndef AETHERMON_AETHERDEX_H
+#define AETHERMON_AETHERDEX_H
+
+void giveAetherdex(void);
+
+#endif
