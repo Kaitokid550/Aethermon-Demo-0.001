@@ -1,0 +1,29 @@
+
+name: Aethermon Demo 0.1
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aethermon herunterladen
+        uses: actions/checkout@v4
+
+      - name: Nintendo-DS-ROM bauen
+        run: |
+          docker run --rm \
+            -v "$PWD:/work" \
+            -w /work \
+            skylyrac/blocksds:slim-latest \
+            bash -lc "make"
+
+      - name: ROM bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aethermon-Demo-0.1
+          path: "*.nds"
