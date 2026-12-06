@@ -1,3 +1,4 @@
+
 #include <nds.h>
 #include <stdio.h>
 #include "aetherdex.h"
@@ -12,11 +13,14 @@ void giveAetherdex(void)
 
     iprintf("\nDruecke A zum Fortfahren.");
 
-        while (1)
+    while (1)
     {
         swiWaitForVBlank();
         scanKeys();
 
         if (keysDown() & KEY_A)
+        {
             break;
+        }
     }
+}
