@@ -1,7 +1,7 @@
 
 #include <nds.h>
 #include <stdio.h>
-#include "player.h"
+#include "Player.h"
 
 int selectPlayer(void)
 {
