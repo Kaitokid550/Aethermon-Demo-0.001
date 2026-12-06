@@ -1,20 +1,22 @@
-Makefile
+.SUFFIXES:
+.PHONY: all clean
 
-# Aethermon – Die Legenden von Aetheria
-# Nintendo DSi Demo 0.1
+TARGET := Aethermon-Demo-0.1
+BUILD := build
 
-TARGET  := Aethermon-Demo-0.1
-BUILD   := build
 SOURCES := source
 INCLUDES := include
 
-ARCH    := arm9
-CFILES  := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
-OFILES  := $(CFILES:.c=.o)
+ARCH := -mthumb -mthumb-interwork
 
-CFLAGS  := -O2 -Wall -Wextra -mcpu=arm946e-s -mthumb-interwork
-LDFLAGS :=
+CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
+OFILES := $(addprefix $(BUILD)/,$(CFILES:.c=.o))
 
-LIBS := -lnds9
+export TARGET
+export BUILD
+export SOURCES
+export INCLUDES
+export ARCH
+export OFILES
 
 include $(DEVKITPRO)/libnds/base_rules
