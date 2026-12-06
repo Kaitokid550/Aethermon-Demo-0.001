@@ -10,15 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    container:
+      image: devkitpro/devkitarm
+
     steps:
       - name: Repository laden
         uses: actions/checkout@v4
-
-      - name: devkitPro einrichten
-        uses: dkasak/setup-devkitpro@v1
-        with:
-          devkitarm: true
-          libnds: true
 
       - name: Aethermon kompilieren
         run: make
