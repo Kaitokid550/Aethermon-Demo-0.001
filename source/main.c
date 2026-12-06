@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 #include "game.h"
-#include "player.h"
+#include "Player.h"
 #include "starter.h"
 #include "aetherdex.h"
 #include "inventory.h"
