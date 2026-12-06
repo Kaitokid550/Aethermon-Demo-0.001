@@ -1,9 +1,9 @@
 
-
 #include <nds.h>
 #include <stdio.h>
 #include "game.h"
 #include "player.h"
+#include "starter.h"
 
 int main(void)
 {
@@ -19,18 +19,19 @@ int main(void)
         if (keysDown() & KEY_START)
         {
             int player = selectPlayer();
+            int starter = selectStarter();
 
             consoleClear();
 
             iprintf("AETHERMON\n\n");
 
-            if (player == 0)
-                iprintf("Maennlicher Spieler gewaehlt!\n");
-            else
-                iprintf("Weiblicher Spieler gewaehlt!\n");
+            iprintf("Spieler: %s\n",
+                player == 0 ? "Maennlich" : "Weiblich");
+
+            iprintf("Starter Nummer: %d\n", starter + 1);
 
             iprintf("\nDein Abenteuer beginnt!");
-            
+
             while (1)
                 swiWaitForVBlank();
         }
