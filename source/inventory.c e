@@ -1,6 +1,7 @@
 
 #include <nds.h>
 #include <stdio.h>
+#include "inventory.h"
 
 #define AETHERBALL_TYPES 5
 #define INVENTORY_SIZE 20
