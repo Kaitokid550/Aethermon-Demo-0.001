@@ -1,29 +1,29 @@
-
-name: Aethermon Demo 0.1
+name: Aethermon Nintendo DS Build
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Aethermon herunterladen
+      - name: Repository laden
         uses: actions/checkout@v4
 
-      - name: Nintendo-DS-ROM bauen
-        run: |
-          docker run --rm \
-            -v "$PWD:/work" \
-            -w /work \
-            skylyrac/blocksds:slim-latest \
-            bash -lc "make"
+      - name: devkitPro einrichten
+        uses: devkitpro/setup-devkitpro@v1
+        with:
+          packages: devkitARM libnds
 
-      - name: ROM bereitstellen
+      - name: Aethermon kompilieren
+        run: make
+
+      - name: Nintendo-DS-ROM bereitstellen
         uses: actions/upload-artifact@v4
         with:
           name: Aethermon-Demo-0.1
           path: "*.nds"
+          if-no-files-found: error
