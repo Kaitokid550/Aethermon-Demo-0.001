@@ -1,18 +1,19 @@
-Makefile
 
-# Aethermon – Die Legenden von Aetheria
+# Aethermon - Die Legenden von Aetheria
 # Nintendo DSi Demo 0.1
 
-TARGET  := Aethermon-Demo-0.1
-BUILD   := build
+TARGET := Aethermon-Demo-0.1
+BUILD := build
+
 SOURCES := source
 INCLUDES := include
 
-ARCH    := arm9
-CFILES  := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
-OFILES  := $(CFILES:.c=.o)
+ARCH := arm9
 
-CFLAGS  := -O2 -Wall -Wextra -mcpu=arm946e-s -mthumb-interwork
+CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
+OFILES := $(CFILES:.c=.o)
+
+CFLAGS := -O2 -Wall -Wextra -mcpu=arm946e-s -mthumb-interwork
 LDFLAGS :=
 
 LIBS := -lnds9
