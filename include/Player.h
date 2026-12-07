@@ -1,12 +1,11 @@
-
 #ifndef PLAYER_H
 #define PLAYER_H
 
 typedef struct {
-    int x;
-    int y;
-    int direction;
-    int animation;
+int x;
+int y;
+int direction;
+int animation;
 } Player;
 
 int selectPlayer(void);
