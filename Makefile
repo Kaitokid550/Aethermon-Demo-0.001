@@ -1,10 +1,10 @@
 .SUFFIXES:
 
-ifeq ($(strip $(DEVKITPRO)),)
-$(error DEVKITPRO ist nicht gesetzt)
+ifeq ($(strip $(DEVKITARM)),)
+$(error DEVKITARM ist nicht gesetzt)
 endif
 
-include $(DEVKITPRO)/libnds/nds_rules
+include $(DEVKITARM)/ds_rules
 
 TARGET := Aethermon-Demo-0.1
 BUILD := build
