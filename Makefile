@@ -1,10 +1,10 @@
 .SUFFIXES:
 
-ifeq ($(strip $(DEVKITARM)),)
-$(error DEVKITARM ist nicht gesetzt)
+ifeq ($(strip $(DEVKITPRO)),)
+$(error DEVKITPRO ist nicht gesetzt)
 endif
 
-include $(DEVKITARM)/ds_rules
+include $(DEVKITPRO)/libnds/nds_rules
 
 TARGET := Aethermon-Demo-0.1
 BUILD := build
@@ -20,7 +20,7 @@ CFLAGS += -DARM9
 LDFLAGS := -specs=ds_arm9.specs -g $(ARCH)
 
 LIBS := -lnds9
-LIBDIRS := $(LIBNDS)
+LIBDIRS := $(DEVKITPRO)/libnds
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
@@ -29,11 +29,10 @@ export VPATH := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir))
 export DEPSDIR := $(CURDIR)/$(BUILD)
 
 CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
-
 export OFILES := $(CFILES:.c=.o)
 
-export INCLUDE := -I$(CURDIR)/include \
--I$(DEVKITPRO)/libnds/include
+export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
+                 $(foreach dir,$(LIBDIRS),-I$(dir)/include)
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export LD := $(CC)
