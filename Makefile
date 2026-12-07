@@ -15,7 +15,7 @@ INCLUDES := include
 ARCH := -march=armv5te -mtune=arm946e-s -mthumb
 
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH)
-CFLAGS += -DARM9
+CFLAGS += -DARM9 -I$(CURDIR)/include -I$(DEVKITPRO)/libnds/include
 
 LDFLAGS := -specs=ds_arm9.specs -g $(ARCH)
 
@@ -32,8 +32,8 @@ CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 
 export OFILES := $(CFILES:.c=.o)
 
-export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
-$(foreach dir,$(LIBDIRS),-I$(dir)/include)
+export INCLUDE := -I$(CURDIR)/include \
+-I$(DEVKITPRO)/libnds/include
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export LD := $(CC)
