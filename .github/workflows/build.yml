@@ -1,4 +1,3 @@
-
 name: Aethermon Nintendo DS Build
 
 on:
@@ -16,6 +15,9 @@ jobs:
     steps:
       - name: Repository laden
         uses: actions/checkout@v4
+
+      - name: Nintendo-DS-Bibliothek installieren
+        run: dkp-pacman -S --needed --noconfirm nds-dev
 
       - name: Aethermon kompilieren
         run: make
