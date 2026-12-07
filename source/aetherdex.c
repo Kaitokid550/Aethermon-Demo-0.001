@@ -1,26 +1,8 @@
+#ifndef AETHERDEX_H
+#define AETHERDEX_H
 
-#include <nds.h>
-#include <stdio.h>
-#include "aetherdex.h"
+#define AETHERMON_COUNT 255
 
-void giveAetherdex(void)
-{
-    consoleClear();
+void giveAetherdex(void);
 
-    iprintf("AETHERDEX\n\n");
-    iprintf("Dein Aetherdex wurde erhalten!\n\n");
-    iprintf("Eintraege: %d\n", AETHERMON_COUNT);
-
-    iprintf("\nDruecke A zum Fortfahren.");
-
-    while (1)
-    {
-        swiWaitForVBlank();
-        scanKeys();
-
-        if (keysDown() & KEY_A)
-        {
-            break;
-        }
-    }
-}
+#endif
