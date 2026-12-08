@@ -1,8 +1,6 @@
+
 #include <nds.h>
 #include <stdio.h>
-
-PrintConsole topScreen;
-PrintConsole bottomScreen;
 
 int main(void)
 {
@@ -12,31 +10,12 @@ int main(void)
     vramSetBankA(VRAM_A_MAIN_BG);
     vramSetBankC(VRAM_C_SUB_BG);
 
-    consoleInit(&topScreen, 0,
-        BgType_Text4bpp, BgSize_T_256x256,
-        31, 0, true, true);
+    consoleDemoInit();
 
-    consoleInit(&bottomScreen, 0,
-        BgType_Text4bpp, BgSize_T_256x256,
-        31, 0, false, true);
-
-    consoleSelect(&topScreen);
-
-    iprintf("\n\n");
-    iprintf("    AETHERMON\n");
-    iprintf("  DIE LEGENDEN VON\n");
-    iprintf("     AETHERIA\n\n");
-    iprintf("    DEMO 0.1\n");
-    iprintf("    STARTTEST");
-
-    consoleSelect(&bottomScreen);
-
-    iprintf("\n\n");
-    iprintf("   AETHERMON MENUE\n\n");
-    iprintf("   STARTTEST\n");
-    iprintf("   AETHERDEX\n");
-    iprintf("   INVENTAR\n");
-    iprintf("   OPTIONEN");
+    iprintf("\x1b[5;5HAETHERMON");
+    iprintf("\x1b[7;3HDIE LEGENDEN VON AETHERIA");
+    iprintf("\x1b[10;8HDEMO 0.1");
+    iprintf("\x1b[15;5HGRAFIKTEST ERFOLGREICH?");
 
     while (1)
     {
