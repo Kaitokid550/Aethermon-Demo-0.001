@@ -28,7 +28,6 @@ jobs:
       - name: Nintendo DS ROM prüfen
         run: |
           ls -lh Aethermon-Demo-0.1.nds
-          file Aethermon-Demo-0.1.nds
           ndstool -l Aethermon-Demo-0.1.nds
 
       - name: Nintendo-DS-ROM bereitstellen
