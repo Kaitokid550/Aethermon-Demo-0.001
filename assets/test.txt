@@ -1,0 +1,13 @@
+Aethermon-Demo-0.001/
+│
+├── assets/
+│   ├── titelbild.bmp
+│   ├── starter.bmp
+│   ├── spieler_maennlich.bmp
+│   ├── spieler_weiblich.bmp
+│   └── aetherbaelle.bmp
+│
+├── source/
+│   └── main.c
+│
+└── Makefile
